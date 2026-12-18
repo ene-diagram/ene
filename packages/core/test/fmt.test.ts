@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { formatSource } from "../src/fmt";
 import { parse } from "../src/parse";
 
-const exDir = new URL("../examples/", import.meta.url).pathname;
+const exDir = fileURLToPath(new URL("../examples/", import.meta.url));
 const examples = readdirSync(exDir)
   .filter((f) => f.endsWith(".ene"))
   .map((f) => [f, readFileSync(exDir + f, "utf8")]);

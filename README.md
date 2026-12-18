@@ -243,7 +243,7 @@ api --> user : 201
 </pre>
 ```
 
-`https://unpkg.com/@ene-diagram/player@0.2/dist/ene.js` works the same way. `ene.js` (~64 KB) loads `ene-elk.js` (~1.6 MB) from the same folder the first time it draws a flow diagram; pages with only `diagram sequence` diagrams never download it.
+`https://unpkg.com/@ene-diagram/player@0.2/dist/ene.js` works the same way. `ene.js` (~80 KB, ~30 KB gzipped) loads `ene-elk.js` (~1.6 MB) from the same folder the first time it draws a flow diagram; pages with only `diagram sequence` diagrams never download it.
 
 **Markdown-only hosts** (no scripts): upload an image instead. Use the SVG (`ene flow.ene -o flow.svg`) where the host keeps SVG animation, otherwise a GIF (`-o flow.gif`).
 
@@ -345,7 +345,7 @@ Then ask Claude Code for a diagram, e.g. "draw the checkout flow as an ene diagr
 
 | File | What it is |
 |---|---|
-| `ene.js` | the player (~50 KB) |
+| `ene.js` | the player (~80 KB) |
 | `ene-elk.js` | the ELK layout engine, loaded on first use for flow diagrams |
 
 `ene.js` looks for `ene-elk.js` next to itself. (An app that installs `@ene-diagram/player` or a framework package from npm does not need it: the bundler takes ELK from the `elkjs` package and loads it on first use.) To host it elsewhere, set the URL before the script loads:
@@ -376,7 +376,7 @@ player.destroy();         // stop playback and clear the element
 
 ### GIF and MP4 in the browser
 
-`pnpm build` also writes `packages/export/dist/ene-export.js` (~12 KB, no dependencies). It turns an exported SVG into a GIF, MP4 or WebM without a server, Chrome or ffmpeg:
+`pnpm build` also writes `packages/export/dist/ene-export.js` (~14 KB, no dependencies). It turns an exported SVG into a GIF, MP4 or WebM without a server, Chrome or ffmpeg:
 
 ```html
 <script src="ene-export.js"></script>
@@ -415,7 +415,7 @@ ene flow.ene -o miss.svg --choice 1
 ene flow.ene -o flow.svg --choice all
 ```
 
-Exported SVGs animate with SMIL (no script). They loop, follow dark mode, and under `prefers-reduced-motion` show every step at once without moving dots. Some hosts that sanitize SVGs may strip the animation.
+Exported SVGs animate with SMIL (no script). They loop, follow dark mode, and under `prefers-reduced-motion` show every step at once without moving dots. GitHub keeps the animation in README files and issue comments; some other hosts that sanitize SVGs may strip it.
 
 ### Sharing declarations between diagrams
 
@@ -503,7 +503,7 @@ One line is one step, played top to bottom. The complete reference, with common 
 
 ## Release
 
-0.1.1 is on npm under the [`@ene-diagram`](https://www.npmjs.com/org/ene-diagram) scope: `@ene-diagram/cli`, `core`, `layout`, `svg`, `player` and the optional `video`.
+Every package is on npm under the [`@ene-diagram`](https://www.npmjs.com/org/ene-diagram) scope: `@ene-diagram/cli`, `core`, `layout`, `svg`, `player`, `export`, `remark`, the optional `video`, and the framework packages `element`, `react`, `vue`, `svelte`, `solid` and `angular`.
 
 Releases are published by hand; CI never publishes. All `@ene-diagram/*` packages share one version.
 

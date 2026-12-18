@@ -2,10 +2,13 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, realpathSync, symlinkSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-const bin = new URL("../bin/ene.mjs", import.meta.url).pathname;
-const ex = new URL("../../core/examples/03-cache.ene", import.meta.url).pathname;
+import { fileURLToPath } from "node:url";
+const bin = fileURLToPath(new URL("../bin/ene.mjs", import.meta.url));
+const ex = fileURLToPath(new URL("../../core/examples/03-cache.ene", import.meta.url));
 beforeAll(() =>
-  execFileSync("pnpm", ["exec", "tsc", "-b", "packages/cli"], { cwd: new URL("../../..", import.meta.url).pathname }),
+  execFileSync("pnpm", ["exec", "tsc", "-b", "packages/cli"], {
+    cwd: fileURLToPath(new URL("../../..", import.meta.url)),
+  }),
 );
 test("renders example to svg", () => {
   const out = join(mkdtempSync(join(tmpdir(), "ene-")), "o.svg");
@@ -75,7 +78,7 @@ test("out-of-range choice warns", () => {
   expect(r.status).toBe(0);
   expect(r.stderr).toContain("choice 9");
 });
-const logos = new URL("../../../node_modules/@iconify-json/logos/icons.json", import.meta.url).pathname;
+const logos = fileURLToPath(new URL("../../../node_modules/@iconify-json/logos/icons.json", import.meta.url));
 test("--icons embeds pack icons and warns on unknown", () => {
   const d = mkdtempSync(join(tmpdir(), "ene-"));
   const f = join(d, "i.ene");

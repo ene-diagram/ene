@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { parse } from "../src/parse";
 import { KEYWORDS } from "../src/diagnostics";
 import { SHAPES } from "../src/types";
 
-const root = new URL("../../../", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../../../", import.meta.url));
 const doc = readFileSync(`${root}SYNTAX.md`, "utf8");
 const blocks = [...doc.matchAll(/```ene( (\w+))?\n([\s\S]*?)```/g)].map((m) => ({ code: m[2], src: m[3] }));
 

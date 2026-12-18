@@ -9,6 +9,16 @@ updates:
         dependency-type: development
       dependencies:
         dependency-type: production
+    ignore:
+      # svelte-check and ng-packagr need the TypeScript 6 API; packages/svelte and packages/angular pin ~6.0.0
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # the published packages support Node 22
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # must not be newer than engines.vscode in packages/vscode, or vsce refuses to package
+      - dependency-name: "@types/vscode"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

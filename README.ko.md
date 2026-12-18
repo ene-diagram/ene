@@ -243,7 +243,7 @@ api --> user : 201
 </pre>
 ```
 
-`https://unpkg.com/@ene-diagram/player@0.2/dist/ene.js` 도 똑같이 씁니다. `ene.js`(약 64 KB)는 흐름 다이어그램을 처음 그릴 때 같은 폴더의 `ene-elk.js`(약 1.6 MB)를 불러옵니다. `diagram sequence` 다이어그램만 있는 페이지는 이 파일을 받지 않습니다.
+`https://unpkg.com/@ene-diagram/player@0.2/dist/ene.js` 도 똑같이 씁니다. `ene.js`(약 80 KB, gzip 약 30 KB)는 흐름 다이어그램을 처음 그릴 때 같은 폴더의 `ene-elk.js`(약 1.6 MB)를 불러옵니다. `diagram sequence` 다이어그램만 있는 페이지는 이 파일을 받지 않습니다.
 
 **마크다운만 되는 곳** (스크립트 불가): 이미지를 올립니다. SVG 애니메이션이 살아 있는 곳이면 SVG(`ene flow.ene -o flow.svg`), 아니면 GIF(`-o flow.gif`)를 씁니다.
 
@@ -288,7 +288,7 @@ pnpm skill:install path/to/project/.claude/skills   # 또는 프로젝트 하나
 
 | 파일 | 내용 |
 |---|---|
-| `ene.js` | 플레이어(약 50 KB) |
+| `ene.js` | 플레이어(약 80 KB) |
 | `ene-elk.js` | ELK 레이아웃 엔진. 흐름 다이어그램을 처음 그릴 때 불러와요 |
 
 `ene.js` 는 자기와 같은 폴더에서 `ene-elk.js` 를 찾아요. (npm 으로 `@ene-diagram/player` 나 프레임워크 패키지를 설치한 앱에는 필요 없어요. 번들러가 `elkjs` 패키지에서 ELK 를 가져와 처음 쓸 때 불러와요.) 다른 곳에 두려면 스크립트보다 먼저 주소를 지정하세요:
@@ -319,7 +319,7 @@ player.destroy();         // 재생을 멈추고 요소를 비워요
 
 ### 브라우저에서 GIF 와 MP4 만들기
 
-`pnpm build` 는 `packages/export/dist/ene-export.js`(약 12 KB, 의존성 없음)도 만들어요. 서버나 Chrome, ffmpeg 없이 SVG 를 GIF, MP4, WebM 으로 바꿔요:
+`pnpm build` 는 `packages/export/dist/ene-export.js`(약 14 KB, 의존성 없음)도 만들어요. 서버나 Chrome, ffmpeg 없이 SVG 를 GIF, MP4, WebM 으로 바꿔요:
 
 ```html
 <script src="ene-export.js"></script>
@@ -358,7 +358,7 @@ ene flow.ene -o miss.svg --choice 1
 ene flow.ene -o flow.svg --choice all
 ```
 
-내보낸 SVG 는 스크립트 없이 SMIL 애니메이션으로 움직여요. 반복 재생하고, 다크 모드를 따르고, `prefers-reduced-motion` 에서는 움직이는 점 없이 모든 단계를 한 번에 보여줘요. SVG 를 정화(sanitize)하는 일부 호스트에서는 애니메이션이 빠질 수 있어요.
+내보낸 SVG 는 스크립트 없이 SMIL 애니메이션으로 움직여요. 반복 재생하고, 다크 모드를 따르고, `prefers-reduced-motion` 에서는 움직이는 점 없이 모든 단계를 한 번에 보여줘요. GitHub 는 README 파일과 이슈 댓글에서 애니메이션을 그대로 둬요. SVG 를 정화(sanitize)하는 다른 일부 호스트에서는 빠질 수 있어요.
 
 ### 다이어그램끼리 선언 나눠 쓰기
 
@@ -446,7 +446,7 @@ api -> db : INSERT
 
 ## 릴리스
 
-0.1.1 이 npm 의 [`@ene-diagram`](https://www.npmjs.com/org/ene-diagram) 스코프에 있어요: `@ene-diagram/cli`, `core`, `layout`, `svg`, `player`, 선택 사항인 `video`.
+모든 패키지가 npm 의 [`@ene-diagram`](https://www.npmjs.com/org/ene-diagram) 스코프에 있어요: `@ene-diagram/cli`, `core`, `layout`, `svg`, `player`, `export`, `remark`, 선택 사항인 `video`, 프레임워크 패키지 `element`, `react`, `vue`, `svelte`, `solid`, `angular`.
 
 배포는 손으로 해요. CI 는 배포하지 않아요. `@ene-diagram/*` 패키지는 모두 같은 버전을 써요.
 
