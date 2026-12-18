@@ -1,7 +1,8 @@
+import { fileURLToPath } from "node:url";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { defineConfig } from "vitest/config";
 
-const src = (p: string) => new URL(`./packages/${p}/src/index.ts`, import.meta.url).pathname;
+const src = (p: string) => fileURLToPath(new URL(`./packages/${p}/src/index.ts`, import.meta.url));
 const alias = {
   "@ene-diagram/core": src("core"),
   "@ene-diagram/layout": src("layout"),

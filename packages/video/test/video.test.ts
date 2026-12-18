@@ -2,6 +2,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   VideoError,
   environment,
@@ -15,7 +16,7 @@ import {
   svgSize,
 } from "../src/index";
 
-const root = new URL("../../..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../../..", import.meta.url));
 const bin = join(root, "packages/cli/bin/ene.mjs");
 const SVG =
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 121 61" width="121" height="61">` +
